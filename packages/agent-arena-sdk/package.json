@@ -1,0 +1,12 @@
+{
+  "name": "@agent-arena/sdk",
+  "version": "0.1.0",
+  "description": "Embed Agent Arena and stream coding-agent events into the visualization.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "keywords": ["ai-agents", "visualization", "canvas", "simulation"],
+  "license": "MIT"
+}
