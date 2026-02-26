@@ -224,3 +224,35 @@ You also have the option to add on to and extend Primer's styles by adding custo
 ## License
 
 The theme is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+
+## Agent Arena as an installable package (for coding agents)
+
+You can run the visualization as an embeddable package and stream events from your coding-agent runtime.
+
+### 1) Install SDK
+
+```bash
+npm install @agent-arena/sdk
+```
+
+### 2) Mount the arena
+
+```html
+<div id="arena-host"></div>
+<script type="module">
+  import { mountAgentArena } from '@agent-arena/sdk';
+
+  const { bridge } = mountAgentArena({
+    mount: document.getElementById('arena-host'),
+    iframeUrl: 'https://your-domain.github.io/'
+  });
+
+  // map your coding-agent events to arena events
+  bridge.taskCreated({ title: 'Build billing retry worker' });
+  bridge.throughput({ delta: 2 });
+</script>
+```
+
+### 3) Wire agent lifecycle events
+
+Use the bridge methods (`taskCreated`, `taskCompleted`, `agentDown`, `throughput`, `boost`, `log`) to translate runtime events from your coding agents into visual events in the arena.

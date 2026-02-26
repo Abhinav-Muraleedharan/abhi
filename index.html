@@ -1,3 +1,58 @@
----
-layout: home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Arena - AI Agents as a 2D Game</title>
+  <link rel="stylesheet" href="assets/agent-arena.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Agent Arena</h1>
+        <p>Software agents coordinate in the coding lane while their work appears as a live 2D battle against task enemies.</p>
+      </div>
+      <div class="controls">
+        <button id="spawn-wave" type="button">Spawn Task Wave</button>
+        <button id="boost-agents" type="button">Boost Focus</button>
+        <button id="toggle-sim" type="button">Pause</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Simulation metrics">
+      <div class="card"><span>Agents Alive</span><strong id="alive-count">0</strong></div>
+      <div class="card"><span>Tasks Defeated</span><strong id="defeated-count">0</strong></div>
+      <div class="card"><span>Code Throughput</span><strong id="throughput">0 ops</strong></div>
+      <div class="card"><span>Sprint</span><strong id="sprint-level">1</strong></div>
+      <div class="card"><span>Queue Pressure</span><strong id="queue-pressure">0</strong></div>
+    </section>
+
+    <section class="arena-wrap">
+      <canvas id="arena" width="1200" height="680" aria-label="2D game view of agents versus task enemies"></canvas>
+    </section>
+
+    <section class="panels">
+      <article class="panel">
+        <h2>Task Queue</h2>
+        <ul id="task-list" class="task-list"></ul>
+      </article>
+      <article class="panel">
+        <h2>Operations Log</h2>
+        <ul id="event-log" class="event-log" aria-live="polite"></ul>
+      </article>
+    </section>
+
+    <section class="legend" aria-label="Legend">
+      <p><span class="dot coder"></span>Coder</p>
+      <p><span class="dot reviewer"></span>Reviewer</p>
+      <p><span class="dot tester"></span>Tester</p>
+      <p><span class="dot task"></span>Task Enemy</p>
+      <p><span class="dot boss"></span>Epic Task</p>
+      <p><span class="dot lane"></span>Coding Lane</p>
+    </section>
+  </main>
+
+  <script src="assets/agent-arena.js" defer></script>
+</body>
+</html>
